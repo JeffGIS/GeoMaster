@@ -1778,10 +1778,14 @@ void DisplayJoyStick (HDC hDC,POINT Point)
 
 BOOL AdjustMainRectToMenus (LPRECT MRect,LPRECT ConfigDisplayRect)
 {
+	BOOL rtn = FALSE;
 	if (!NumViewportsArray[0])
+	{
 		*ConfigDisplayRect = *MRect;
+		rtn = TRUE;
+	}
 //	InflateRect (ConfigDisplayRect,-100,-100);
-	return TRUE;
+	return rtn;
 }
 
 BOOL RemoveToolBarsFromMainRect (LPRECT pRect)

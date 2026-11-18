@@ -163,6 +163,10 @@ int SetConfig (int in)
 	if (*pNumViewports && *pCommandViewport && in >= 0)
 		CurView = pViewports[*pCommandViewport-1];
 	CurrentConfig = n;
+	//static int id = 0;
+	//char str[128];
+	//wsprintf(str, "%i %i\n", id++, n);
+	//OutputDebugString(str);
 	return *pNumViewports;
 }
 

@@ -1638,6 +1638,7 @@ void CreateMainWindow(int winx, int winy, int winw, int winh, BOOL useStyle)
 		WS_SYSMENU |        /* Add system menu box         */
 		WS_MINIMIZEBOX |        /* Add minimize box            */
 		WS_MAXIMIZEBOX |        /* Add maximize box            */
+		WS_SIZEBOX |
 		
 		WS_MAXIMIZE |        /* create maximized window     */
 		//WS_CLIPCHILDREN |         /* don't draw in child windows areas */

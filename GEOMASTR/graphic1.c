@@ -2209,6 +2209,16 @@ BOOL RedisplayViewport (BOOL Imediate, BOOL OnePass)
 	BOOL	SaveDisplay[MAX_VIEWPORTS];
     
 	if (!Imediate)
+	{
+		ZoomWindow(CurView->hWnd, 1, Imediate);
+		{
+#if ENABLETRACE
+			GSSiExitProg(18);
+#endif
+			return TRUE;
+		}
+	}
+	if (!Imediate)
 		InImediate = FALSE;
 	if (MemMap)
     	hDC = hdcMemMap; 
@@ -2221,10 +2231,10 @@ BOOL RedisplayViewport (BOOL Imediate, BOOL OnePass)
 	BlockSocketProcessing (1);
 	if (CurView->hWnd)
 	{
-	hDC = ScreenBufferDC (CurView->hWnd,hDC);  
-	ReleaseDC (hWndMain,hDCMain);
-	for (iview=0;iview<*pNumViewports;iview++)  
-		pViewports[iview]->hDC = hDC;    
+		hDC = ScreenBufferDC (CurView->hWnd,hDC);  
+		ReleaseDC (hWndMain,hDCMain);
+		for (iview=0;iview<*pNumViewports;iview++)  
+			pViewports[iview]->hDC = hDC;    
 	}
     
 //BlockSocketProcessing (5);
