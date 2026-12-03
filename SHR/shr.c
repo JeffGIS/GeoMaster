@@ -8025,7 +8025,7 @@ void RectToPoints (LPRECT Rect,LPPOINT Points)
 	return;
 }                                
 
-void RectToDPoints (LPRECT Rect,LPDPOINT Points)
+void RectToDPoints(LPRECT Rect, LPDPOINT Points)
 {
 	Points[0].x = Rect->left;
 	Points[0].y = Rect->bottom;
@@ -8034,7 +8034,19 @@ void RectToDPoints (LPRECT Rect,LPDPOINT Points)
 	Points[2].x = Rect->right;
 	Points[2].y = Rect->top;
 	Points[3].x = Rect->right;
-	Points[3].y = Rect->bottom; 
+	Points[3].y = Rect->bottom;
+	return;
+}
+void DBoundsToDPoints(LPMNMXCORD pBounds, LPDPOINT Points)
+{
+	Points[0].x = pBounds->xmn;
+	Points[0].y = pBounds->ymn;
+	Points[1].x = pBounds->xmn;
+	Points[1].y = pBounds->ymx;
+	Points[2].x = pBounds->xmx;
+	Points[2].y = pBounds->ymx;
+	Points[3].x = pBounds->xmx;
+	Points[3].y = pBounds->ymn;
 	return;
 }
 

@@ -303,6 +303,7 @@ BOOL RegisterImageZoomClass(BOOL UnRegister);
 BOOL CreateImageZoomWindow (int VPID);
 BOOL DisplayVPDialogs (BOOL Reposition);
 BOOL VPIsCovered(LPVIEWPORT pVP);
+void RedisplayScreen(HWND hWnd);
 BOOL StartVehInfoMenu (LPVIEWPORT pVP);
 BOOL SetVehicleInfo (LPSTR info,LPSTR VehID,BOOL ForceDisplay);
 BOOL DisplayVehicleInfo (LPSTR VehID,BOOL Force);

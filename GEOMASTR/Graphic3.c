@@ -1343,6 +1343,8 @@ void ZoomToRect(MNMXCORD Rect,BOOL Imediate)
 	SetScaleAndMidpointFromBounds (CurView);
 
 	ZoomToPointAndScale (CurView->MidPointW,CurView->Scale,Imediate);
+	CurView->HaveZoomRect = TRUE;
+	CurView->ZoomRect = Rect;
 	return;
 }
 
@@ -1359,7 +1361,7 @@ int GetNearestZoomForSCale(double scale, double *gTileScale)
 	int iZoom;
 	int nearZoom = MAXGZOOMS;
 	
-	for (int izoom = MAXGZOOMS-1; izoom > 1; izoom--)
+	for (int izoom = MAXGZOOMS; izoom > 1; izoom--)
 	{
 		if (scale >= gTileScale[izoom] && scale <= gTileScale[izoom - 1])
 		{
@@ -1406,22 +1408,25 @@ static double SetToGoogleScale(double Scale)
 {
 	double nearScale;
 	DPOINT vpMidPointLL, ScreenPoints[4];
-	double GoogleScales[22];
-	int width, height;
+	double GoogleScales[MAXGZOOMS+1];
+	double width, height;
 
 	CurView->UseGoogleZooms = SetUseGoogleZooms();
 	if (!CurView->UseGoogleZooms)
 		return Scale;
-
-	RectToDPoints(&CurView->ScreenRect, ScreenPoints);
-
+	DPOINT screenMP = RectMidD(&CurView->ScreenRect);
+	double dist = 10;
+	MNMXCORD ScreenBounds = DBoundsFromPointAndDist(screenMP, dist);
+	
+	//RectToDPoints(&CurView->ScreenRect, ScreenPoints);
+	DBoundsToDPoints(&ScreenBounds, ScreenPoints);
 	vpMidPointLL = MinMaxMidPointD(&CurView->WBounds);
 	ConvertCoord(&vpMidPointLL, 1, 2);
 	SetGoogleMapDimensions(CurView);
-	width = GoogleMapWidth;// RECTWIDTH(&CurView->ScreenRect) / GoogleScale;
-	height = GoogleMapHeight;// RECTHEIGHT(&CurView->ScreenRect) / GoogleScale;
+	width = dist;// GoogleMapWidth;// RECTWIDTH(&CurView->ScreenRect) / GoogleScale;
+	height = dist;// GoogleMapHeight;// RECTHEIGHT(&CurView->ScreenRect) / GoogleScale;
 
-	for (int izoom = 1; izoom < 22; izoom++)
+	for (int izoom = 0; izoom < MAXGZOOMS; izoom++)
 	{
 		DPOINT midPoint, midPointPixel;
 		DPOINT lowerLeftPoint, upperRightPoint;
@@ -1454,6 +1459,7 @@ void ZoomToPointAndScale (DPOINT MidPointW,double Scale,BOOL Imediate)
 	
 	if (CurView->ZoomLocked)
 		return;	
+	CurView->HaveZoomRect = FALSE;
     if (Scale < GetGlobalDVal2 ("[%MINSCALE]",0))
     	Scale = GetGlobalDVal2 ("[%MINSCALE]",0);
 	if (!ScaleIsSet(FALSE))

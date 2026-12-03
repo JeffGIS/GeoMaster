@@ -621,7 +621,7 @@ void SetMainRect (HWND hWnd, HDC hDC, LPRECT RectIn,int From)
 		GSSiGlobUlFree (&hMem);
 		MainClipRect = MainRect;
     } 
-    if (MemMap)
+    //if (MemMap)
 		MainClipRect = MainRect;
     	
 	MaxDimension = max (MainRect.right-MainRect.left,MainRect.bottom - MainRect.top);

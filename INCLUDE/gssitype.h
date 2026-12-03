@@ -3581,6 +3581,9 @@ typedef struct
 		short  PickSame;
 		int	   GoogleMapWidth, GoogleMapHeight;
 		LLPOINT GoogleMapCenterLL;
+		MNMXCORD GoogleBounds;
+		BOOL HaveZoomRect;
+		MNMXCORD ZoomRect;
 		char	GrowSpace[2898-16*MAXPROFILEROUTES-2*sizeof(short)-2*sizeof(HANDLE)
 						  -sizeof(HANDLE)-sizeof(int)-sizeof(COLORREF)
 						  -sizeof(int)-2*sizeof(HBITMAP)-2*sizeof(HDC)
@@ -3588,7 +3591,7 @@ typedef struct
 						  -MAX_PATH-sizeof(BOOL)-sizeof(short)
 						  -MAX_PATH - 4*sizeof(short)-sizeof(POINT)
 						  - MAX_VIEWPORT_FILES-3*sizeof(short)-256-sizeof(short)
-							-sizeof(int)-sizeof(int)-sizeof(LLPOINT)];
+							-sizeof(int)-sizeof(int)-sizeof(LLPOINT)-sizeof(MNMXCORD)-sizeof(BOOL)-sizeof(MNMXCORD)];
         char		EndOfViewport;     
         
 	}	VIEWPORT;

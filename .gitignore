@@ -220,3 +220,5 @@ $RECYCLE.BIN/
 /GEOMASTR/.vs/geomastr/v18/DocumentLayout.json
 /GEOMASTR/.vs/geomastr/v18/fileList.bin
 *.db
+/GEOMASTR/.vs/geomastr/copilot-chat/95a6aecf/sessions
+/cmdlines.txt

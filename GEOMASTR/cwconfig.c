@@ -1638,8 +1638,7 @@ void CreateMainWindow(int winx, int winy, int winw, int winh, BOOL useStyle)
 		WS_SYSMENU |        /* Add system menu box         */
 		WS_MINIMIZEBOX |        /* Add minimize box            */
 		WS_MAXIMIZEBOX |        /* Add maximize box            */
-		WS_SIZEBOX |
-		
+		WS_SIZEBOX |		
 		WS_MAXIMIZE |        /* create maximized window     */
 		//WS_CLIPCHILDREN |         /* don't draw in child windows areas */
 		//WS_CLIPSIBLINGS |
@@ -1660,7 +1659,7 @@ void CreateMainWindow(int winx, int winy, int winw, int winh, BOOL useStyle)
 		0,                   //* Default to Class Menu       */
 		hInst,                   //* Instance of window          */
 		0);                   //* Create struct for WM_CREATE */
-
+	return;
 }
 int PASCAL WinMainGeoMaster(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpszCmdLine, int nCmdShow)
 #if ENABLETRACE
@@ -5558,8 +5557,7 @@ DisplayParcel:
 		if ((MoveStartRect.right - MoveStartRect.left) != (MoveEndRect.right - MoveEndRect.left) ||
 			(MoveStartRect.bottom - MoveStartRect.top) != (MoveEndRect.bottom - MoveEndRect.top))
 		{
-			setDoPaint(TRUE);
-			PostMessage(hWnd, WM_COMMAND, IDM_REDISPLAY, 0L);
+			RedisplayScreen(hWnd);
 		}
 		goto ReturnDefault;
 
@@ -5781,8 +5779,7 @@ DisplayParcel:
                  break;
 			case SIZE_MAXIMIZED:
 				AdjustToolbarPositions();
-				setDoPaint(TRUE);
-				PostMessage(hWndMain, WM_COMMAND, IDM_REDISPLAY, 0L);
+				RedisplayScreen(hWnd);
 				break;
             case SIZE_RESTORED:  
             {
@@ -5798,6 +5795,7 @@ DisplayParcel:
 				AdjustToolbarPositions ();
 				if (EqualRect (&FullWindowBitMapRect,&WindowRect))
             		break;
+				RedisplayScreen(hWnd);
             }
             default: 
                 break;

@@ -1114,6 +1114,7 @@ long ConvertRectToArea (LPHANDLE phPoints);
 HANDLE TransformBitmap (HANDLE hBMP,HANDLE hTran,HANDLE hTranBack,LPMNMXCORD pBounds, LPDOUBLE pRes,LPSTR Namelong, long nAreaPts,HANDLE hAreaPts,BOOL DisplayStatus);
 void RectToPoints (LPRECT Rect,LPPOINT Points);
 void RectToDPoints (LPRECT Rect,LPDPOINT Points);
+void DBoundsToDPoints(LPMNMXCORD pBounds, LPDPOINT Points);
 void RectToBounds (LPRECT Rect,LPMNMXCORD pBounds);
 MNMXCORD RotateBounds (LPMNMXCORD pBounds,double Rotation);
 int GSSiGetTempFileName (BYTE Drive,LPSTR Pre,UINT Unique,LPSTR Name);

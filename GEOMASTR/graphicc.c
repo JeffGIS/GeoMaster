@@ -4144,7 +4144,8 @@ BOOL GetGoogleMapFile(int type)
 {
 	BOOL rtn = FALSE;
 	char cmd[1024];
-	DPOINT centerPoint = MinMaxMidPointD (&CurView->WBounds);
+	DPOINT centerPointBase = MinMaxMidPointD (&CurView->WBounds);
+	DPOINT centerPoint = centerPointBase;
 	LLPOINT centerLL;
 	BOOL sameImage;
 	int pixelx, pixely;
@@ -4182,6 +4183,26 @@ BOOL GetGoogleMapFile(int type)
 	}
 	sameImage = (GoogleZoom == CurView->CurrentGoogleZoom && GoogleScale == CurView->CurrentGoogleScale && type == CurView->CurrentGoogleMapType);
 	LatLongToPixelXY(centerLL.lat, centerLL.lon, GoogleZoom, &pixelx, &pixely);
+	MNMXCORD bounds;
+	DPOINT GoogleMapPoints[4];
+	GoogleMapPoints[0].x = pixelx - GoogleMapWidth / 2;
+	GoogleMapPoints[0].y = pixely - GoogleMapHeight / 2;
+	GoogleMapPoints[1].x = pixelx - GoogleMapWidth / 2;
+	GoogleMapPoints[1].y = pixely + GoogleMapHeight / 2;
+	GoogleMapPoints[2].x = pixelx + GoogleMapWidth / 2;
+	GoogleMapPoints[2].y = pixely + GoogleMapHeight / 2;
+	GoogleMapPoints[3].x = pixelx + GoogleMapWidth / 2;
+	GoogleMapPoints[3].y = pixely - GoogleMapHeight / 2;
+	DPOINT GoogleMapPointsLL[4];
+
+	for (int i = 0; i < 4; i++)
+	{
+		PixelXYToLatLong(GoogleMapPoints[i].x, GoogleMapPoints[i].y, GoogleZoom, &GoogleMapPointsLL[i].x, &GoogleMapPointsLL[i].y);
+	}
+	DPOINT pt1 = centerPointBase;
+	DPOINT pt2 = centerPoint;
+	ConvertCoord(&pt1, 1, GOOGLEMAPSPROJECTION);
+	ConvertCoord(&pt2, LATLONPROJECTION, GOOGLEMAPSPROJECTION);
 	if (sameImage)
 	{
 		sameImage = (pixelx == CurView->CurrentGoogleCenter.x && pixely == CurView->CurrentGoogleCenter.y);

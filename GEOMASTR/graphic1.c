@@ -3634,8 +3634,8 @@ POINT BasePtToWinPt (LPDPOINT WPoint)
 			{
 			PPoint = *WPoint;
 			ConvertCoord(&PPoint, 1, GOOGLEMAPSPROJECTION);
-     		TRANS2 (WPoint->x,WPoint->y,&WinPointDt.x,&WinPointDt.y,CurView->hTranBaseToVP);
-     		TRANS2 (PPoint.x,PPoint.y,&WinPointD.x,&WinPointD.y,CurView->hTranProjectionToScreen);
+     		TRANS2 (WPoint->x,WPoint->y,&WinPointD.x,&WinPointD.y,CurView->hTranBaseToVP);
+     		//TRANS2 (PPoint.x,PPoint.y,&WinPointD.x,&WinPointD.y,CurView->hTranProjectionToScreen);
 			}
      		break;
      }  
@@ -4838,7 +4838,7 @@ Top:
         FirstDisplayOfConfig = FALSE;
     }
     HavePaint = TRUE;  
-    if (ConfigLevel || IgnoreWPC)
+    if (CurrentConfig || IgnoreWPC)
     	SetMainRect (hWnd,hDC,pUpdateRect,1);
     else
     	SetMainRect (hWnd,hDC,0,1);
@@ -4847,36 +4847,38 @@ Top:
     SetWindowOrgEx  ( hDC, 0,   0,0 );
     SetViewportOrgEx( hDC, 0, 0,0 ); */
 	SelectClipRgn (hDC,0);
-	if (!pUpdateRect) 
+	if (!pUpdateRect)
 	{
-    	if ((!MemMap || From) && NumViewportsArray[0]) 
-    	{
-    		SetConfig (0);   
-    		Imediate = TRUE;
-    	   	SetMainRect (hWnd,hDC,0,1);
+		if ((!MemMap || From) && NumViewportsArray[0])
+		{
+			SetConfig(0);
+			Imediate = TRUE;
+			SetMainRect(hWnd, hDC, 0, 1);
 		}
-    	FillRectPoly (hDC,&MainRect,WindowColor);
-    }
-    else if (!ConfigLevel)
-    {   
-    	RECT	NewRect;
-    	
-    	UnionRect(&NewRect, &ConfigDisplayRect, pUpdateRect);
-    	if (!EqualRect (&NewRect,&ConfigDisplayRect))
-    	{
-	    	if (NumViewportsArray[0])
-	    	{
-	    		SetConfig (0); 
-	    		Imediate = TRUE;
-	    	   	SetMainRect (hWnd,hDC,0,1);
+		FillRectPoly(hDC, &MainRect, WindowColor);
+	}
+	else if (!ConfigLevel)
+	{
+		RECT	NewRect;
+
+		UnionRect(&NewRect, &ConfigDisplayRect, pUpdateRect);
+		if (!EqualRect(&NewRect, &ConfigDisplayRect))
+		{
+			if (NumViewportsArray[0])
+			{
+				SetConfig(0);
+				Imediate = TRUE;
+				SetMainRect(hWnd, hDC, 0, 1);
 			}
-	    }
-        SelectClipRgn (hDC,0);
-	    if (WindowColor)
-   			FillRectPoly (hDC,pUpdateRect,WindowColor);
-	    else
-   			FillRectPoly (hDC,pUpdateRect,WindowColor+1); //+1 keeps convert color from making yellow from black
-    }
+		}
+		SelectClipRgn(hDC, 0);
+		if (WindowColor)
+			FillRectPoly(hDC, pUpdateRect, WindowColor);
+		else
+			FillRectPoly(hDC, pUpdateRect, WindowColor + 1); //+1 keeps convert color from making yellow from black
+	}
+	else
+		ii = 1;
 	if (!CurrentConfig)
 	{
 		SetConfigDisplayRect ();
@@ -5038,7 +5040,8 @@ Exit:
 		 	SetConfig(1);  
 			SetConfigDisplayRect ();
 		 	pUpdateRect =  &ConfigDisplayRect;
-	//	   	InvalidateRect (hWndMain,&ConfigDisplayRect,TRUE);
+//		   	InvalidateRect (hWndMain,&ConfigDisplayRect,TRUE);
+			FillRectPoly(hDC, &ConfigDisplayRect, RGB(200,100,50));
 			goto Top;
 		}
 		else 
@@ -8044,3 +8047,33 @@ BOOL VPIsCovered(LPVIEWPORT pVP)
 	}
 #endif
 }
+
+void RedisplayScreen(HWND hWnd)
+{
+	SetConfig(1);
+	if (*pCommandViewport)
+	{
+		HDC hDC = GetDC(hWnd);
+		SetConfig(0);
+		SetConfigDisplayRect();
+		SetConfig(1);
+		SetupViewports(hWnd, hDC, 0, ConfigDisplayRect, -1);
+		ReleaseDC(hWnd, hDC);
+		LPVIEWPORT saveVP = CurView;
+		CurView = pViewports[*pCommandViewport - 1];
+		if (CurView->HaveZoomRect)
+			ZoomToRect(CurView->ZoomRect,FALSE);
+		else
+		{
+			CurView = saveVP;
+			setDoPaint(TRUE);
+			PostMessage(hWnd, WM_COMMAND, IDM_REDISPLAY, 0L);
+		}
+	}
+	else
+	{
+		setDoPaint(TRUE);
+		PostMessage(hWnd, WM_COMMAND, IDM_REDISPLAY, 0L);
+	}
+}
+

@@ -149,6 +149,8 @@ int SetConfig (int in)
 	short	ii;
 	int	n = abs (in);
 	
+	if (!NumViewportsArray[1] && in == 1)
+		in = 0;
 	if (InDisplayProcessing)
 		ii = 1;
 	if (!n)

@@ -1589,7 +1589,10 @@ GSSiExitProg (794);
 	}
 	
 	
-    if (FileMode)
+	MNMXCORD bounds;
+	DBoundsInit(&bounds);
+	SetVPOutputProjection(0, &bounds);
+	if (FileMode)
         CurView->DrawRect = CurView->Rect;
 	else if (CurView->UseGoogleZooms)
 	{
@@ -1603,7 +1606,7 @@ GSSiExitProg (794);
 		//CurView->DrawRect = PctRect(CurView->Rect, -(max(0, CurView->Margin)/*+max(0,CurView->BorderPct)*/));
 		if (CurView->BorderPct >= 0)
 			InflateRect(&CurView->DrawRect, -1, -1);
-
+		SetVPOutputProjection(3, &bounds);
 	}
     else
     {
