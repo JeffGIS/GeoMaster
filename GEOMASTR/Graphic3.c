@@ -1343,7 +1343,7 @@ void ZoomToRect(MNMXCORD Rect,BOOL Imediate)
 	SetScaleAndMidpointFromBounds (CurView);
 
 	ZoomToPointAndScale (CurView->MidPointW,CurView->Scale,Imediate);
-	CurView->HaveZoomRect = TRUE;
+	CurView->HaveZoomRect = CurView->ID == *pCommandViewport;
 	CurView->ZoomRect = Rect;
 	return;
 }
@@ -4073,6 +4073,7 @@ short PanWindow (HWND hWnd, int pandir)
 	 
 	 CurView->CurZoomAreaRef = 0;
 	 ZoomToPointAndScale (CurView->MidPointW,CurView->Scale,FALSE);
+	 CurView->HaveZoomRect = FALSE;
 
 {
 #if ENABLETRACE

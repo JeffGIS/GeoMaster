@@ -3185,6 +3185,8 @@ void SetBounds2 (HWND hWnd,HDC hDC)
 		w = BoundsWidth (&CurView->NewBounds)/(CurView->LLNormFactor * 2);
 		CurView->NewBounds.xmn = CurView->MidPointW.x - w;
 		CurView->NewBounds.xmx = CurView->MidPointW.x + w;
+		CurView->HaveZoomRect = CurView->ID == *pCommandViewport;
+		CurView->ZoomRect = CurView->NewBounds;
 		lastscale = CurView->Scale;
 		if (ii) CurView->NewBounds = SaveBounds;
 	}
@@ -5660,7 +5662,14 @@ NextFile:
             		*pSaveDisplay++ = pViewportsD[i]->Display; 
             	}
             	GlobalUnlock (hSaveDisplay);
+				BOOL hasZoomRect = CurView->HaveZoomRect;
+				MNMXCORD zoomRect = CurView->ZoomRect;
             	SetBounds(CurView->hWnd,(HDC)1);  
+				if (hasZoomRect)
+				{
+					CurView->HaveZoomRect = TRUE;
+					CurView->ZoomRect = zoomRect;
+				}
             	pSaveDisplay = (LPSHORT)GlobalLock (hSaveDisplay);   
             	NumViewportsToDisplay = SaveNumViewportsToDisplay;
             	DisplayViewID = SaveDisplayViewID;      
