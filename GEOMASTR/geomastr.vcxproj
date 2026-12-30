@@ -914,6 +914,7 @@
     <ClCompile Include="..\gctpc\gctp.c" />
     <ClCompile Include="..\Proj-4\src\geocent.c" />
     <ClCompile Include="GDIPls.cpp" />
+    <ClCompile Include="GetCurrentLocation.cpp" />
     <ClCompile Include="GetSDChipID.c" />
     <ClCompile Include="..\GM32lib\GM32.c" />
     <ClCompile Include="GM32LIB.C" />

@@ -3751,6 +3751,7 @@ TryDDEInitAgain:
 			_fstrcpy (Arg1,Args);
 			ExpandText (Arg1);
 			*OutLoc = 0;
+			getCurrentLocation();
    			goto Rtnl;
 		}
 		
