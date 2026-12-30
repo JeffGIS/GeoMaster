@@ -1053,6 +1053,7 @@ GSSiExitProg (602);
 #endif
 } 
 
+
 long ConvertPoint (LPSTR CvtFile,LPDPOINT Point,int Direction)
 #if ENABLETRACE
 {GSSiEnterProg (597);

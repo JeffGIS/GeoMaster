@@ -2030,6 +2030,8 @@ GSSiExitProg (1350);
 					pColon++;
 					delay = atoi(pColon);
 				}
+				if (CurView->UseGoogleZooms)
+					CurView->UseGoogleZooms++;
 				SetTimer(hWndMain, REDISPLAYTIMER, delay, 0);
 			}
 			else if (atob(Arg[1]) && CurView)

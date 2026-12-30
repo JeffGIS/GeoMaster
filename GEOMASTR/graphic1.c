@@ -1062,6 +1062,9 @@ GSSiExitProg (12);
         SetDisplayMode (*hDC,GF_TEXTMODE);
         SelectClipRgn (*hDC,0);
     }
+	MapType = MapFileType(PltName, 0, 0);
+	if ((MapType >= MT_GOOGLE_ROADMAP && MapType <= MT_GOOGLE_HYBRID) && CurView->PassID != 1)
+		goto Next;
     if (!OpenMap (CurView->hWnd,CurView->hDC))
     	goto Next;
 	if (Display && !Pick && !FileMode && CurView->hDC)
@@ -3671,6 +3674,8 @@ DPOINT BasePtToWinPtD (LPDPOINT WPoint)
      		TRANS2 (WPoint->x,WPoint->y,&WinPointD.x,&WinPointD.y,CurView->hTranFormat); 
      		WPoint = &WinPointD;
      }*/
+	 if (CurView->ID == 1)
+		 ii = 1;
      switch (CurView->FileProjectionType)
      {  
      	DPOINT PPoint;
@@ -4590,33 +4595,31 @@ GSSiExitProg (52);
 #endif
 }
 
-void DisplayCloseIcon (void)
-{ 
-	char	str[MAX_PATH];
-	int		x,y;
-	
+void DisplayCloseIcon(void)
+{
+
 	if (CurView && CurView->Display && CurView->Active && CurView->hDC && !InShowZoomArea && !Printing && !InSmoothZoom && !MemMap)
 	{
-	    SaveDC (CurView->hDC);
-		SetDisplayMode (CurView->hDC, GF_SCREENMODE); 
-	    /*SetMapMode    (CurView->hDC, MM_TEXT );
-	    SetWindowOrgEx  ( CurView->hDC, 0, 0,0 );
-	    SetViewportOrgEx( CurView->hDC, 0, 0,0 );*/    
-	    SelectVPClipRgn (0);
-		SetBkMode (CurView->hDC,TRANSPARENT);
+		SaveDC(CurView->hDC);
+		SetDisplayMode(CurView->hDC, GF_SCREENMODE);
+		/*SetMapMode    (CurView->hDC, MM_TEXT );
+		SetWindowOrgEx  ( CurView->hDC, 0, 0,0 );
+		SetViewportOrgEx( CurView->hDC, 0, 0,0 );*/
+		SelectVPClipRgn(0);
+		SetBkMode(CurView->hDC, TRANSPARENT);
 		if (CurView->CloseIcon && !DisplayIsSavedImage)
-		{  
-			RECT	Rect=CurView->Rect; 
-			HPEN	hSavePen, hBlackPenDW = CreatePen (PS_SOLID,2,0);
-					
-					     	
+		{
+			RECT	Rect = CurView->Rect;
+			HPEN	hSavePen, hBlackPenDW = CreatePen(PS_SOLID, 2, 0);
+
+
 			Rect.top += 2;
 			Rect.right -= 2;
-			Rect.bottom = Rect.top + 18;  
+			Rect.bottom = Rect.top + 18;
 			Rect.left = Rect.right - 18;
 			if (CurView->ID != 4)
 				ii = 1;
-			FillRect (CurView->hDC,&Rect,GetStockObject(LTGRAY_BRUSH));
+			FillRect(CurView->hDC, &Rect, GetStockObject(LTGRAY_BRUSH));
 			//	FrameRect (CurView->hDC,&Rect,GetStockObject(BLACK_BRUSH));
 			hSavePen = SelectObject(CurView->hDC, hBlackPenDW);
 			BOOL displayX = TRUE;
@@ -4633,103 +4636,118 @@ void DisplayCloseIcon (void)
 				MoveToEx(CurView->hDC, Rect.left + 5, Rect.top + 5, 0);
 				LineTo(CurView->hDC, Rect.right - 5, Rect.bottom - 5);
 			}
-			SelectObject (CurView->hDC,hSavePen);
+			SelectObject(CurView->hDC, hSavePen);
 			GSSiDeleteObject(&hBlackPenDW);
-			CurView->CloseIconRect = Rect;        
-			
-			Draw3DBorder(CurView->hDC, &Rect,-UP_3D, FALSE); 
-		} 
+			CurView->CloseIconRect = Rect;
+
+			Draw3DBorder(CurView->hDC, &Rect, -UP_3D, FALSE);
+		}
 		if (CurView->MinMaxIcon && !DisplayIsSavedImage)
-		{  
-			RECT	Rect=CurView->Rect; 
-			HPEN	hSavePen, hBlackPenDW = CreatePen (PS_SOLID,2,0);
-					
-					     	
+		{
+			RECT	Rect = CurView->Rect;
+			HPEN	hSavePen, hBlackPenDW = CreatePen(PS_SOLID, 2, 0);
+
+
 			Rect.top += 2;
 			Rect.right -= 2;
-			Rect.bottom = Rect.top + 18;  
+			Rect.bottom = Rect.top + 18;
 			Rect.left = Rect.right - 18;
-			FillRect (CurView->hDC,&Rect,GetStockObject(LTGRAY_BRUSH));
-				FrameRect (CurView->hDC,&Rect,GetStockObject(BLACK_BRUSH));   
-			hSavePen = SelectObject (CurView->hDC,hBlackPenDW);
-			MoveToEx (CurView->hDC, Rect.left+5, Rect.bottom-5,0);
+			FillRect(CurView->hDC, &Rect, GetStockObject(LTGRAY_BRUSH));
+			FrameRect(CurView->hDC, &Rect, GetStockObject(BLACK_BRUSH));
+			hSavePen = SelectObject(CurView->hDC, hBlackPenDW);
+			MoveToEx(CurView->hDC, Rect.left + 5, Rect.bottom - 5, 0);
 			//LineTo (CurView->hDC, Rect.right-5,Rect.top+5);
-			MoveToEx (CurView->hDC, Rect.left+5, Rect.top+5,0);
+			MoveToEx(CurView->hDC, Rect.left + 5, Rect.top + 5, 0);
 			//LineTo (CurView->hDC, Rect.right-5,Rect.bottom-5);
-			SelectObject (CurView->hDC,hSavePen);
+			SelectObject(CurView->hDC, hSavePen);
 			GSSiDeleteObject(&hBlackPenDW);
-			CurView->MinMaxIconRect = Rect;        
-			
-			Draw3DBorder(CurView->hDC, &Rect,-UP_3D, FALSE); 
-			InflateRect (&Rect,-3,-3);
-			Draw3DBorder(CurView->hDC, &Rect,-UP_3D, FALSE); 
-			InflateRect (&Rect,-2,-2);
+			CurView->MinMaxIconRect = Rect;
+
+			Draw3DBorder(CurView->hDC, &Rect, -UP_3D, FALSE);
+			InflateRect(&Rect, -3, -3);
+			Draw3DBorder(CurView->hDC, &Rect, -UP_3D, FALSE);
+			InflateRect(&Rect, -2, -2);
 			if (CurView->DisplayedFullScreen)
-				FillRectColor (CurView->hDC,&Rect,RGB(128,128,128));
-		} 
+				FillRectColor(CurView->hDC, &Rect, RGB(128, 128, 128));
+		}
 		if (CurView->AutoVisIcon && !DisplayIsSavedImage)
-		{  
-			RECT	Rect=CurView->Rect; 
-			HPEN	hSavePen, hBlackPenDW = CreatePen (PS_SOLID,2,0);
-			HFONT	hFont;
-			int		OldColor,n=1,i=0;		
-			LPSTR	pBS; 
-			char	AVName[64];
-						     	
-			_fstrcpy (str,CurView->VisName);
-			ExpandText (str);
-			if ((pBS = _fstrrchr (str,'\\')))
-				pBS++;
-			else
-				pBS = str;
-			_fstrcpy(AVName,pBS);   
-			if ((pBS = _fstrrchr (AVName,'.')))
-				*pBS = 0;
+		{
+			RECT	Rect = CurView->Rect;
 			Rect.top += 2;
 			Rect.left += 2;
-			Rect.bottom = Rect.top + 20;  
+			Rect.bottom = Rect.top + 20;
 			Rect.right = Rect.left + 20;
-			FillRect (CurView->hDC,&Rect,GetStockObject(WHITE_BRUSH));   
-			FrameRect (CurView->hDC,&Rect,GetStockObject(BLACK_BRUSH));  
-			InflateRect (&Rect,-2,-2);
-//			sprintf (str," Auto Visibility: %s",AVName); 
-			_fstrcpy (str," Auto Visibility"); 
-	        hFont = SelectObject(CurView->hDC, GetStockObject (SYSTEM_FONT));
-	        OldColor = SetTextColor (CurView->hDC,RGB(255,255,255));
-	        x = Rect.right + 5;
-	        y = Rect.top; 
-			while (i <= n)
-			{   
-				TextOut (CurView->hDC, x+i, y+i, str,_fstrlen(str));  
-				TextOut (CurView->hDC, x-i, y+i, str,_fstrlen(str)); 
-				TextOut (CurView->hDC, x-i, y-i, str,_fstrlen(str));
-				TextOut (CurView->hDC, x+i, y-i, str,_fstrlen(str));  
-				i++;
-			} 
-            SetTextColor (CurView->hDC,0); 
-			TextOut(CurView->hDC, x, y, str,_fstrlen(str));  
-			SelectObject (CurView->hDC,hFont);    
-			FillRect (CurView->hDC,&Rect,GetStockObject(WHITE_BRUSH));
-			FrameRect (CurView->hDC,&Rect,GetStockObject(BLACK_BRUSH));  
-			if (!CurView->DisableZoomMacro) 
-			{
-				hSavePen = SelectObject (CurView->hDC,hBlackPenDW);
-				MoveToEx (CurView->hDC, Rect.left+2, Rect.bottom-7,0);
-				LineTo (CurView->hDC, Rect.left+6,Rect.bottom-3);
-				LineTo (CurView->hDC, Rect.right-5,Rect.top+3);
-				SelectObject (CurView->hDC,hSavePen);
-			}
-			Draw3DBorder(CurView->hDC, &Rect,-DOWN_3D, TRUE);
-			GSSiDeleteObject(&hBlackPenDW);
-			CurView->AutoVisIconRect = Rect;        
-			
-			SetTextColor (CurView->hDC,OldColor);
-		} 
-	    RestoreDC (CurView->hDC,-1);
+			CurView->AutoVisIconRect = Rect;
+			DisplayAutoVisIconRect(CurView);
+		}
+		RestoreDC(CurView->hDC, -1);
 	}
 	return;
 }
+void DisplayAutoVisIconRect(LPVIEWPORT CurView)
+{
+	char	str[MAX_PATH];
+	int		x, y;
+	RECT Rect = CurView->AutoVisIconRect;
+	HPEN	hSavePen, hBlackPenDW = CreatePen(PS_SOLID, 2, 0);
+	HFONT	hFont;
+	int		OldColor, n = 1, i = 0;
+	SaveDC(CurView->hDC);
+	SetDisplayMode(CurView->hDC, GF_SCREENMODE);
+	/*SetMapMode    (CurView->hDC, MM_TEXT );
+	SetWindowOrgEx  ( CurView->hDC, 0, 0,0 );
+	SetViewportOrgEx( CurView->hDC, 0, 0,0 );*/
+	SelectVPClipRgn(0);
+	SetBkMode(CurView->hDC, TRANSPARENT);
+	LPSTR	pBS;
+	char	AVName[64];
+
+	_fstrcpy(str, CurView->VisName);
+	ExpandText(str);
+	if ((pBS = _fstrrchr(str, '\\')))
+		pBS++;
+	else
+		pBS = str;
+	_fstrcpy(AVName, pBS);
+	if ((pBS = _fstrrchr(AVName, '.')))
+		*pBS = 0;
+	FillRect(CurView->hDC, &Rect, GetStockObject(WHITE_BRUSH));
+	FrameRect(CurView->hDC, &Rect, GetStockObject(BLACK_BRUSH));
+	InflateRect(&Rect, -2, -2);
+	//			sprintf (str," Auto Visibility: %s",AVName); 
+	_fstrcpy(str, " Auto Visibility");
+	hFont = SelectObject(CurView->hDC, GetStockObject(SYSTEM_FONT));
+	OldColor = SetTextColor(CurView->hDC, RGB(255, 255, 255));
+	x = Rect.right + 5;
+	y = Rect.top;
+	while (i <= n)
+	{
+		TextOut(CurView->hDC, x + i, y + i, str, _fstrlen(str));
+		TextOut(CurView->hDC, x - i, y + i, str, _fstrlen(str));
+		TextOut(CurView->hDC, x - i, y - i, str, _fstrlen(str));
+		TextOut(CurView->hDC, x + i, y - i, str, _fstrlen(str));
+		i++;
+	}
+	SetTextColor(CurView->hDC, 0);
+	TextOut(CurView->hDC, x, y, str, _fstrlen(str));
+	SelectObject(CurView->hDC, hFont);
+	FillRect(CurView->hDC, &Rect, GetStockObject(WHITE_BRUSH));
+	FrameRect(CurView->hDC, &Rect, GetStockObject(BLACK_BRUSH));
+	if (!CurView->DisableZoomMacro)
+	{
+		hSavePen = SelectObject(CurView->hDC, hBlackPenDW);
+		MoveToEx(CurView->hDC, Rect.left + 2, Rect.bottom - 7, 0);
+		LineTo(CurView->hDC, Rect.left + 6, Rect.bottom - 3);
+		LineTo(CurView->hDC, Rect.right - 5, Rect.top + 3);
+		SelectObject(CurView->hDC, hSavePen);
+	}
+	Draw3DBorder(CurView->hDC, &Rect, -DOWN_3D, TRUE);
+	GSSiDeleteObject(&hBlackPenDW);
+
+	SetTextColor(CurView->hDC, OldColor);
 	
+	RestoreDC(CurView->hDC, -1);
+}
 
 void SetNewBoundsToBounds(void)
 #if ENABLETRACE

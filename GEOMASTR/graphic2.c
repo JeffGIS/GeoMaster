@@ -693,6 +693,7 @@ BOOL ProcessCloseIcon (HWND hWnd,UINT Message, WPARAM wParam,LPARAM lParam)
 							DestroySavedScreen (&hLastBox,0);
 			        		CurView->DisableZoomMacro = !CurView->DisableZoomMacro; 
 			        		DisplayCloseIcon ();
+							DisplayAutoVisIconRect(CurView);
 							if (!CurView->DisableZoomMacro)
 							{
 								setDoPaint(TRUE);

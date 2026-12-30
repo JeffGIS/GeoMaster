@@ -4457,7 +4457,9 @@ if (ProcessDocument (hWnd,Message, wParam,lParam))
             case IDM_REDISPLAY: 
 				if (!DoPaint())
 					break;
-				if (lParam == 99)
+				if (!CurView->UseGoogleZooms)
+					CurView->UseGoogleZooms = SetUseGoogleZooms();
+				if (lParam == 99 || CurView->UseGoogleZooms == 1)
 				{
 					CurView->HaveBounds = TRUE;
 					CurView->WindowIsZoomed = TRUE;

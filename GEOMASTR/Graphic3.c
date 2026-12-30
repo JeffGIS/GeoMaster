@@ -1377,7 +1377,7 @@ int GetNearestZoomForSCale(double scale, double *gTileScale)
 	return nearZoom;
 }
 
-static BOOL SetUseGoogleZooms(void)
+BOOL SetUseGoogleZooms(void)
 {
 	for (int ifile = 0; ifile < CurView->NumFiles; ifile++)
 	{

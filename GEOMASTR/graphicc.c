@@ -4151,6 +4151,7 @@ BOOL GetGoogleMapFile(int type)
 	int pixelx, pixely;
 	char mapType[16]="roadmap";
 
+	AdjustBoundsAndDrawRectToRotation();
 	SetGoogleMapDimensions(CurView);
 	switch (type)
 	{
@@ -4197,12 +4198,16 @@ BOOL GetGoogleMapFile(int type)
 
 	for (int i = 0; i < 4; i++)
 	{
-		PixelXYToLatLong(GoogleMapPoints[i].x, GoogleMapPoints[i].y, GoogleZoom, &GoogleMapPointsLL[i].x, &GoogleMapPointsLL[i].y);
+		PixelXYToLatLong(GoogleMapPoints[i].x, GoogleMapPoints[i].y, GoogleZoom, &GoogleMapPointsLL[i].y, &GoogleMapPointsLL[i].x);
+		CurView->GoogleMapPointsWebMerc[i] = GoogleMapPointsLL[i];
+		ConvertCoord(&CurView->GoogleMapPointsWebMerc[i], LATLONPROJECTION, GOOGLEMAPSPROJECTION);
 	}
 	DPOINT pt1 = centerPointBase;
 	DPOINT pt2 = centerPoint;
 	ConvertCoord(&pt1, 1, GOOGLEMAPSPROJECTION);
 	ConvertCoord(&pt2, LATLONPROJECTION, GOOGLEMAPSPROJECTION);
+
+	ii = sizeof(CurView->GrowSpace);
 	if (sameImage)
 	{
 		sameImage = (pixelx == CurView->CurrentGoogleCenter.x && pixely == CurView->CurrentGoogleCenter.y);
