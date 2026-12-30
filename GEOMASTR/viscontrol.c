@@ -2950,7 +2950,7 @@ SingleClick:
 							}
 						break;
 					case 1:	//layer
-						if (CurVis->FileIsVisible[pVCRect->layer])
+						if (IsFileVisible(CurView, CurVis, pVCRect->layer))
 							status = FALSE;
 						else
 							status = TRUE;
@@ -3890,6 +3890,17 @@ void SetVisibilityOfParentSymbol (int symnum,int nSyms,HANDLE hSyms,int status)
 	}
 }
 
+BOOL IsFileVisible(LPVIEWPORT CurView, LPVISLIST CurVis, int layer)
+{
+	BOOL rtn = CurVis->FileIsVisible[layer];
+	char path[MAX_PATH + 4];
+
+	strncpy(path, CurView->lpFiles[layer], MAX_PATH);
+	ExpandText(path);
+	if (rtn && CurView->UseGoogleZooms && strnicmp ("GOOGLE.",path,7))
+		rtn = FALSE;
+	return rtn;
+}
 int GetOnValue (int layer,int symnum,int type,int nSyms,HANDLE hSyms)
 {
 	// returns visibility of upper layers in HIWORD, vis of item in LOWORD
@@ -3901,7 +3912,7 @@ int GetOnValue (int layer,int symnum,int type,int nSyms,HANDLE hSyms)
 		return MAKELONG (CurView->Active,1);
 		break;
 	case 1://layer
-		if (!CurVis->FileIsVisible[layer])
+		if (!IsFileVisible(CurView, CurVis, layer))
 			lo = 0;
 //not sure what next 4 lines area for
 /*		else if (CurView->FileType[layer] != 1 && CurView->FileType[layer] != 4)
@@ -3910,12 +3921,12 @@ int GetOnValue (int layer,int symnum,int type,int nSyms,HANDLE hSyms)
 			lo = GetVisibilityOfParentSymbol (0,nSyms,hSyms);*/
 		return MAKELONG (lo,CurView->Active);
 	case 2://symbol
-		if (!CurVis->FileIsVisible[layer] || !CurView->Active)
+		if (!IsFileVisible(CurView, CurVis, layer) || !CurView->Active)
 			hi = 0;
 		lo = GetVisibility(symnum);
 		return MAKELONG (lo,hi);
 	case 3://parent
-		if (!CurVis->FileIsVisible[layer] || !CurView->Active)
+		if (!IsFileVisible(CurView, CurVis, layer) || !CurView->Active)
 			hi = 0;
 		lo = GetVisibilityOfParentSymbol (symnum,nSyms,hSyms);
 		return MAKELONG (lo,hi);

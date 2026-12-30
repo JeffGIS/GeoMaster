@@ -7152,7 +7152,7 @@ SetVis2:   	SendDlgItemMessage (hWndDlg,AUTO_VIS,BM_SETCHECK,TRUE,0L);
 				 		 if (nItems == 1)
 				 		 {   
 		                 	 SendDlgItemMessage(hWndDlg,FILE_VIS_LB,LB_GETSELITEMS,1,(LPARAM)&FileNum); 
-		                 	 if (CurVis->FileIsVisible[FileNum])
+		                 	 if (IsFileVisible (CurView,CurVis,FileNum))
 		                 	 {
 			                 	 FileNum++;
 						 		 Choice=SendDlgItemMessage(hWndDlg,SYM_VIS_LB,LB_GETTOPINDEX,0,0);

@@ -1465,7 +1465,7 @@ GSSiExitProg (961);
 #endif
     	return FALSE; 
 }
-    if (!CurVis->FileIsVisible[CurView->UpdateFile-1])
+    if (!IsFileVisible(CurView, CurVis, CurView->UpdateFile-1))
 {
 #if ENABLETRACE
 GSSiExitProg (961);

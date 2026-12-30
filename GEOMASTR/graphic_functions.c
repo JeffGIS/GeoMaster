@@ -1996,7 +1996,7 @@ LButUp:
 			    }
 			    CurView = SaveVP;
 			    for (ilayer=0;ilayer<CurView->NumFiles;ilayer++)
-			    	if (CurView->FileType[ilayer]==9 && CurVis && CurVis->FileIsVisible[ilayer]) 
+			    	if (CurView->FileType[ilayer]==9 && CurVis && IsFileVisible(CurView, CurVis, ilayer))
 				    {
 	    			    _fmemset (&PickList[NumPicked],0,sizeof(PICKDATA));
 						PickList[NumPicked].Desc = -1; 
@@ -5550,7 +5550,7 @@ BOOL AdjustOrthos (HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
 		SelectVisList (TRUE);
 		for (i=0;i<CurView->NumFiles;i++)
 		{
-			if (CurVis->FileIsVisible[i] && CurView->FileType[i] == 5)
+			if (IsFileVisible(CurView, CurVis, i) && CurView->FileType[i] == 5)
 				OrthoAdjustFile = i;
 		}
        	AddLBUTTON = TRUE;

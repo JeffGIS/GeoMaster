@@ -2121,6 +2121,7 @@ long MaxFileRefno (LPSTR FileListFile);
 BOOL SplitMrSidFile (LPSTR File,LPSTR MrSidEx);
 BOOL LayerIsVisible (int Layer);
 BOOL FileIsVisible (LPSTR FileName);
+BOOL IsFileVisible(LPVIEWPORT CurView, LPVISLIST CurVis, int layer);
 BOOL MapIndexVisible (LPSTR IndexPathName);
 BOOL IsSHPFileVisible (void);
 BOOL IsORAFileVisible (void);

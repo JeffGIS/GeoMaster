@@ -1381,7 +1381,7 @@ BOOL SetUseGoogleZooms(void)
 {
 	for (int ifile = 0; ifile < CurView->NumFiles; ifile++)
 	{
-		if (CurVis && CurVis->FileIsVisible[ifile])
+		if (CurVis && IsFileVisible(CurView, CurVis, ifile))
 		{
 			char fileName[1024];
 			strcpy(fileName, CurView->lpFiles[ifile]);
@@ -2238,7 +2238,7 @@ BOOL GetVisBounds2 (LPMNMXCORD	pBounds,HDC hDC)
     for (FileNum=0;FileNum<CurView->NumFiles;FileNum++)
     {    
     	 CurView->CurFile = FileNum;
-	     if (!CurVis->FileIsVisible[CurView->CurFile])
+	     if (!IsFileVisible(CurView, CurVis, CurView->CurFile))
 	     	goto NextFile; 
 	     if (!AutoTypeConvert ())
 	     	goto NextFile;

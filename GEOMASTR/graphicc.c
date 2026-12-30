@@ -3040,7 +3040,7 @@ long PickByRefno (long Refno,LPSTR InPrefix, LPSTR InUDI,short PickFile)
 		    {    
 	    	 	 if (PickFile >= 0 && FileNum != PickFile)
 	    	 	 	goto NextFile; 
-	    	 	 if (!CurVis->FileIsVisible[FileNum])
+	    	 	 if (!IsFileVisible(CurView, CurVis, FileNum))
 	    	 	 	goto NextFile;
 		    	 CurView->CurFile = FileNum;
 		    	 PltType = CurView->FileType[CurView->CurFile]; 

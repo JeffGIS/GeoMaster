@@ -19,7 +19,7 @@ static BOOL	DisableLoadVis=FALSE;
 
 BOOL LayerIsVisible (int Layer)
 {
-    if (!CurVis || !CurVis->FileIsVisible[Layer])
+    if (!CurVis || !IsFileVisible(CurView, CurVis, Layer))
     	return FALSE;
 	return TRUE;
 }
@@ -793,8 +793,16 @@ void InvisInit (void)
 BOOL    ToggleFileVisibility (int ifile)
 {   
 
-    if (CurVis->FileIsVisible[ifile])
-        CurVis->FileIsVisible[ifile]=FALSE;
+	if (CurVis->FileIsVisible[ifile])
+	{
+		char path[MAX_PATH + 4];
+
+		strncpy(path, CurView->lpFiles[ifile], MAX_PATH);
+		ExpandText(path);
+		if (!strnicmp("GOOGLE.", path, 7))
+			CurView->UseGoogleZooms = FALSE;
+		CurVis->FileIsVisible[ifile] = FALSE;
+	}
     else
         CurVis->FileIsVisible[ifile]=TRUE;
 
@@ -1130,7 +1138,7 @@ Done:
     {
         _fstrcpy (str,CurView->FileID[ifile]);
 		ExpandText (str);
-        if(CurVis && CurVis->FileIsVisible[ifile])
+        if(CurVis && IsFileVisible(CurView, CurVis, ifile))
             _fstrcat (str,"\t<on>\t");
         else
             _fstrcat (str,"\t\t");
@@ -1609,7 +1617,7 @@ BOOL GetFileVisList (HWND hWndDlg,WORD iList)
     
     for (i=0;i<CurView->NumFiles;i++)
     {   
-    	if (CurVis->FileIsVisible[i])
+    	if (IsFileVisible(CurView, CurVis, i))
     		on = 0;
     	else
     		on = 1;

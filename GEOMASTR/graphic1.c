@@ -5231,7 +5231,7 @@ BOOL SetHaveOrthos(void)
 	{
 		if (CurView->FileType[ifile] == 5)
 		{
-			if (CurVis && CurVis->FileIsVisible[ifile] && CurVis->WantType[5])
+			if (CurVis && IsFileVisible(CurView, CurVis, ifile) && CurVis->WantType[5])
 			{
 				char fileName[1024];
 				strcpy(fileName, CurView->lpFiles[ifile]);
@@ -7114,11 +7114,11 @@ GSSiExitProg (68);
 }
     }
     _fstrupr (CurView->lpFiles[CurView->CurFile]); 
-    if (!CurVis || !CurVis->FileIsVisible[CurView->CurFile])
+    if (!CurVis || !IsFileVisible(CurView, CurVis,CurView->CurFile))
     	goto NextFile; 
     if (!AutoTypeConvert ())
     	goto NextFile;
-    if (CurVis->FileIsVisible[CurView->CurFile]==2 && CurView->PassID == 2)
+    if (IsFileVisible(CurView, CurVis,CurView->CurFile)==2 && CurView->PassID == 2)
     	goto NextFile;
 	if ((CurView->FileType[CurView->CurFile] != VPFILETYPE_IMAGE && CurView->FileType[CurView->CurFile] != VPFILETYPE_ORTHODIR && MapFileType(CurView->lpFiles[CurView->CurFile], 0, 0) != MT_SID) && CurView->PassID == 1)
         goto NextFile;
